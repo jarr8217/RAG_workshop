@@ -1,0 +1,201 @@
+React Components — Deep Dive (JSX, Props, State, Rendering, Composition, Patterns)
+
+What is a React component?
+A React component is a reusable unit of UI. Instead of building pages as one giant HTML file, React encourages building small pieces (components) that you compose together like Lego blocks.
+
+A component usually has:
+- Inputs (props)
+- Internal data (state)
+- Behavior (event handlers)
+- Output (JSX UI)
+
+Two component styles
+1) Functional components (modern standard)
+- A JavaScript function that returns JSX
+- Works with hooks (useState, useEffect, etc.)
+
+2) Class components (legacy)
+- Uses this.state and lifecycle methods
+- Still appears in older codebases, but most modern projects prefer functional components
+
+Basic functional component structure
+A functional component is just a function:
+
+function Welcome() {
+  return <h1>Welcome</h1>;
+}
+
+A component can accept props (inputs):
+
+function Welcome({ name }) {
+  return <h1>Welcome, {name}</h1>;
+}
+
+JSX fundamentals
+JSX is a syntax extension that looks like HTML but is actually JavaScript. JSX gets compiled into React.createElement calls.
+
+Key JSX rules and conventions
+- Return one parent element (or use fragments)
+  <></> is a fragment
+- Use className instead of class
+- Use htmlFor instead of for (labels)
+- Use camelCase for DOM properties and events (onClick, onChange)
+- Use {} to embed JavaScript expressions
+- You cannot use statements inside JSX (like if), but you can use expressions (ternary, &&)
+
+JSX expressions
+Render a variable:
+{username}
+
+Render conditionally:
+{isLoggedIn ? <Dashboard /> : <Login />}
+
+Render only if true:
+{isAdmin && <AdminPanel />}
+
+Render lists:
+{items.map(item => <li key={item.id}>{item.name}</li>)}
+
+Props: inputs passed from parent to child
+Props allow a parent component to configure a child component.
+
+Important rules about props
+- Props are read-only (do not mutate them)
+- Props flow one direction: parent -> child
+- If you need to change data over time, that’s state
+
+Common prop types
+- string, number, boolean
+- objects (user, product, settings)
+- arrays (list of items)
+- functions (callbacks / handlers)
+
+Passing function props (very common)
+A parent can pass a function to child so the child can notify the parent.
+
+Example idea:
+- Parent passes onAddToCart(productId)
+- Child calls it when button is clicked
+
+The children prop
+React automatically passes nested content to a component via children.
+
+Example idea:
+<Card>
+  <p>Hello</p>
+</Card>
+
+Card receives children and renders it inside its layout.
+
+State: internal component memory
+State is data that belongs to a component and can change over time.
+
+In functional components, state is managed with useState:
+
+const [count, setCount] = useState(0)
+
+Key rules of state
+- Changing state triggers a re-render
+- Never mutate state directly
+- Always use the setter (setCount, setUser, etc.)
+- For arrays/objects, create new copies (immutability)
+
+Immutability examples (conceptual)
+Bad:
+stateArray.push(newItem)
+setState(stateArray)
+
+Good:
+setState([...stateArray, newItem])
+
+Bad:
+user.name = "New"
+setUser(user)
+
+Good:
+setUser({ ...user, name: "New" })
+
+Why immutability matters
+React detects changes by comparing references. Mutating the same object can confuse React and cause UI bugs.
+
+Rendering and re-rendering
+Rendering means React runs your component function to figure out what UI should look like.
+
+A component re-renders when:
+- its state changes
+- its props change
+- its parent re-renders (can cause children to render too)
+
+React uses a virtual DOM to calculate changes efficiently, then updates the real DOM.
+
+Component composition (building UIs)
+React apps scale by composing components:
+
+App
+- Navbar
+- Sidebar
+- Page
+  - Card
+  - ProductList
+    - ProductItem
+
+This encourages small focused components.
+
+Presentational vs container components (useful mental model)
+- Presentational components: mostly UI, receive props, minimal logic
+- Container components: handle data fetching, state, logic, pass props down
+
+You do not have to strictly follow this, but it helps structure apps.
+
+Controlled components (forms)
+In React, form inputs often use state.
+
+Controlled input concept:
+- Input value comes from state
+- onChange updates state
+
+This gives React full control and makes validation easier.
+
+Lists and keys
+When rendering lists, React needs a stable key on each item.
+
+Good keys
+- Unique IDs from your data (item.id)
+
+Bad keys
+- Array index when items can be reordered, inserted, or deleted
+
+Why keys matter
+Keys help React efficiently update only the items that changed.
+
+Lifting state up (sharing data between siblings)
+If two sibling components need the same data:
+- move state to their common parent
+- pass values and callbacks down as props
+
+This is a core React pattern.
+
+Common beginner mistakes
+- Confusing props vs state
+- Mutating state directly
+- Forgetting return in arrow functions
+- Rendering arrays without keys
+- Calling a handler immediately (onClick={handleClick()} instead of onClick={handleClick})
+- Using setState and expecting immediate update
+
+Debugging tips for components
+- Add console.log inside the component to see re-renders
+- Inspect props in React DevTools
+- Check if state updates create new references
+- Validate that keys are stable
+
+Common questions about components
+- What is a React component?
+- Why do we use components instead of plain HTML?
+- What is the difference between props and state?
+- Why does my component re-render so often?
+- Why can’t I change props?
+- Why do I need keys when mapping lists?
+
+Key terms to remember
+component, JSX, props, children, state, useState, re-render, composition, controlled component, key prop, lifting state up

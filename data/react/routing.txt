@@ -1,0 +1,85 @@
+React Routing — A Practical Guide (React Router Concepts)
+
+What is routing?
+Routing determines what UI is shown based on the current URL. In traditional multi-page websites, the browser requests a new HTML page from the server for each route.
+
+In React single-page applications (SPAs), routing usually happens on the client:
+- the page does not fully reload
+- React swaps components based on the URL
+
+Client-side routing basics
+A client-side router:
+- listens for URL changes
+- matches the path (like /about or /products/123)
+- renders the component associated with that path
+
+Common routing library
+React Router is the most common routing library in the React ecosystem.
+
+Key routing building blocks (conceptual)
+- Router: the top-level provider that enables routing
+- Routes: a list of route definitions
+- Route: a single path -> component mapping
+- Link: navigation without full page reload
+- useNavigate: programmatic navigation
+- useParams: access dynamic route parameters
+
+Routes and Route mapping
+A typical concept:
+- "/" renders Home
+- "/about" renders About
+- "/products" renders Products
+- "/products/:id" renders ProductDetails
+
+Dynamic routes (route params)
+Dynamic routes use parameters like:
+- /products/:id
+
+If the URL is /products/42, id = "42"
+You use route params to fetch data or display specific content.
+
+Nested routes
+Nested routes allow layouts:
+- Dashboard layout that includes sidebar
+- Nested pages render inside that layout
+
+This helps avoid repeating layout code.
+
+Navigation
+Declarative navigation uses Link:
+- <Link to="/about">About</Link>
+
+Imperative navigation uses useNavigate:
+- navigate("/checkout")
+
+When to use which:
+- Link for normal UI links
+- navigate when you need to redirect after an action (login, submit form)
+
+Route guards (protected routes concept)
+Many apps need protected pages:
+- only logged-in users can access
+
+Common approach:
+- wrap routes in a component that checks auth
+- if not logged in, redirect to /login
+
+404 routes (not found)
+Routers often support a fallback route:
+- render NotFound component when no path matches
+
+Common beginner mistakes in routing
+- Using <a href> instead of Link in an SPA (causes full reload)
+- Forgetting to configure routes properly
+- Confusing route params with query params
+- Not handling “not found” states for dynamic routes
+
+Common questions about routing
+- What is client-side routing?
+- How do I navigate without reloading the page?
+- How do dynamic routes work?
+- What is the difference between params and query strings?
+- How do I protect a route?
+
+Key terms to remember
+routing, SPA, React Router, Routes, Route, Link, useNavigate, useParams, dynamic route, nested routes

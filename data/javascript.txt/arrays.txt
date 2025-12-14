@@ -1,0 +1,54 @@
+JavaScript Arrays — Common Operations and Patterns
+
+What is an array?
+An array is an ordered collection of values. Arrays are used to store lists of items like numbers, strings, or objects.
+
+Creating arrays
+Examples concepts:
+- []
+- new Array()
+
+Indexing and length
+Arrays are zero-indexed:
+- first item is at index 0
+- last item is at index length - 1
+
+Common array methods
+- push(): add to end
+- pop(): remove from end
+- shift(): remove from start
+- unshift(): add to start
+- includes(): check if a value exists
+- indexOf(): find an index
+
+Transforming arrays (very common)
+- map(): transform each element into a new array
+- filter(): keep only elements that match a condition
+- reduce(): combine elements into a single value
+
+Examples of map/filter/reduce use cases
+- Convert prices into formatted strings (map)
+- Keep only active users (filter)
+- Sum total cost of items (reduce)
+
+Iterating arrays
+- for loop
+- for...of
+- forEach()
+
+Mutability
+Many array methods change the original array (push, pop, shift, unshift, sort).
+Other methods return a new array (map, filter, slice).
+
+Spread operator
+The spread operator (...) is used to copy or combine arrays:
+- [...arr]
+- [...arr1, ...arr2]
+
+Common beginner mistakes
+- Off-by-one errors with indexes
+- Confusing slice (non-mutating) and splice (mutating)
+- Mutating arrays in React state (should create a new array instead)
+
+Key terms to remember:
+array, index, length, push, pop, map, filter, reduce, spread operator, slice, splice

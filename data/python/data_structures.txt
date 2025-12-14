@@ -1,0 +1,60 @@
+Python Data Structures — Lists, Tuples, Dictionaries, Sets
+
+Overview
+Python has built-in data structures that help you store and organize data. The most common are lists, tuples, dictionaries, and sets.
+
+Lists
+A list is an ordered, mutable collection.
+- Ordered: items have an index
+- Mutable: you can change it
+
+Common operations:
+- append() to add
+- pop() to remove
+- len() for length
+- indexing: my_list[0]
+- slicing: my_list[1:3]
+
+Tuples
+A tuple is an ordered, immutable collection.
+- Use tuples when you want a fixed set of values.
+- Good for returning multiple values from functions.
+
+Dictionaries (dict)
+A dictionary stores key-value pairs.
+- Keys are unique
+- Lookup by key is fast
+
+Common operations:
+- my_dict["key"] = value
+- get("key") for safe access
+- keys(), values(), items() to iterate
+
+Example use cases:
+- Storing a user's profile info
+- Counting items
+- Mapping names to IDs
+
+Sets
+A set is an unordered collection of unique values.
+- Great for removing duplicates
+- Good for membership checks (in)
+
+Common operations:
+- add()
+- remove() or discard()
+- union, intersection, difference
+
+Choosing the right structure
+- Use a list for ordered items you may change.
+- Use a tuple for fixed ordered items.
+- Use a dict for key-value lookups.
+- Use a set for unique values and fast membership tests.
+
+Common beginner mistakes
+- Trying to index a set (sets are unordered)
+- Using a mutable type (like a list) as a dict key
+- Forgetting that tuples are immutable
+
+Key terms to remember:
+list, tuple, dict, dictionary, set, mutable, immutable, key-value, indexing, slicing

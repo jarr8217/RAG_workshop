@@ -1,0 +1,146 @@
+Python Classes and Object-Oriented Programming (OOP) — Comprehensive Guide
+
+What is Object-Oriented Programming?
+Object-Oriented Programming (OOP) is a programming paradigm that organizes code around objects instead of functions alone. Objects combine data (attributes) and behavior (methods) into a single unit.
+
+OOP helps with:
+- organizing complex code
+- modeling real-world entities
+- reusability and scalability
+- maintainability in large projects
+
+In Python, OOP is implemented using classes.
+
+What is a class?
+A class is a blueprint for creating objects. It defines:
+- what data the object holds (attributes)
+- what actions the object can perform (methods)
+
+An object (or instance) is a specific example created from a class.
+
+Basic class structure
+A class is defined using the class keyword.
+
+Conceptual structure:
+class ClassName:
+    def __init__(self, parameters):
+        self.attribute = value
+
+    def method(self):
+        do_something()
+
+The __init__ method (constructor)
+__init__ is a special method that runs when a new object is created.
+It initializes the object’s attributes.
+
+Key points:
+- self refers to the current instance
+- attributes are usually defined inside __init__
+
+Example concept:
+- Create a User class
+- Store name and email as attributes
+
+Instance attributes vs class attributes
+Instance attributes:
+- belong to a specific object
+- defined using self.attribute
+- each instance has its own values
+
+Class attributes:
+- shared across all instances
+- defined directly inside the class
+- used for constants or shared data
+
+Understanding the difference is important to avoid bugs.
+
+Methods
+Methods are functions defined inside a class.
+They describe behaviors of the object.
+
+Instance methods:
+- take self as the first parameter
+- can access and modify instance data
+
+Special methods (dunder methods)
+Python supports special methods that start and end with double underscores.
+
+Common examples:
+- __init__: object creation
+- __str__: string representation
+- __repr__: developer-friendly representation
+- __len__: length behavior
+
+These methods allow objects to work naturally with Python syntax.
+
+Encapsulation
+Encapsulation means bundling data and methods together and controlling access to internal details.
+
+Python does not enforce strict private variables, but conventions exist:
+- _single_underscore: internal use
+- __double_underscore: name mangling
+
+Encapsulation helps prevent accidental misuse of object internals.
+
+Inheritance
+Inheritance allows one class to inherit behavior from another class.
+
+Concept:
+- Parent class (base class)
+- Child class (subclass)
+
+The child class:
+- automatically gets parent attributes and methods
+- can override or extend behavior
+
+Inheritance is useful for:
+- shared logic
+- hierarchical relationships
+- reducing duplication
+
+Method overriding
+A subclass can override a method from the parent class.
+This allows specialized behavior.
+
+You can still call the parent method using super().
+
+Polymorphism
+Polymorphism means different objects can respond to the same method name in different ways.
+
+Example concept:
+- multiple classes implement a method called calculate()
+- each class performs its own calculation
+
+Polymorphism enables flexible and extensible designs.
+
+Composition vs inheritance
+Composition means building classes that contain other objects instead of inheriting from them.
+
+Composition is often preferred when:
+- objects have a “has-a” relationship
+- inheritance becomes deep or complex
+
+Good design often favors composition over inheritance.
+
+Common beginner mistakes in OOP
+- Forgetting self in method definitions
+- Confusing class attributes with instance attributes
+- Overusing inheritance
+- Creating classes when simple functions would suffice
+- Storing too much logic in __init__
+
+Real-world use cases
+- Modeling users, products, orders
+- Game entities (player, enemy, item)
+- Backend services and APIs
+- Configuration and data models
+
+Common questions about Python OOP
+- What is a class vs an object?
+- What does self mean?
+- When should I use a class instead of a function?
+- What is inheritance used for?
+- What is polymorphism in Python?
+
+Key terms to remember
+class, object, instance, attribute, method, __init__, self, inheritance, polymorphism, encapsulation, composition

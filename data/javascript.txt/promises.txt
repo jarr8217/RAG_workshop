@@ -1,0 +1,58 @@
+JavaScript Promises — Asynchronous Operations Explained
+
+What is a Promise?
+A Promise represents a value that will be available in the future. It is commonly used for asynchronous operations such as fetching data, reading files, or waiting for timers.
+
+A promise helps manage code that takes time to complete without blocking the main thread.
+
+Promise states
+A promise can be in one of three states:
+- pending: the operation has not finished yet
+- fulfilled: the operation completed successfully
+- rejected: the operation failed
+
+Creating a promise
+A promise is usually created by a function that starts an async task and resolves or rejects later.
+
+Core idea:
+- Resolve when the task succeeds
+- Reject when an error occurs
+
+Using then() and catch()
+then() runs when a promise is fulfilled.
+catch() runs when a promise is rejected.
+
+Example usage concept:
+- Do something async
+- then() handle success
+- catch() handle errors
+
+finally()
+finally() runs after the promise is settled, whether it succeeds or fails.
+It is often used for cleanup logic.
+
+Promise chaining
+then() returns a new promise.
+This allows chaining multiple async operations together in sequence.
+
+Chaining helps avoid deeply nested callbacks and improves readability.
+
+Promise.all()
+Promise.all() runs multiple promises in parallel.
+It resolves when all promises resolve.
+If any promise rejects, Promise.all() rejects.
+
+Common use cases
+- API requests
+- File operations
+- Timers
+- Parallel background tasks
+
+Common beginner mistakes
+- Forgetting to return a promise inside then()
+- Not handling errors with catch()
+- Assuming then() runs immediately
+- Confusing promises with callbacks
+
+Key terms to remember:
+promise, pending, fulfilled, rejected, then, catch, finally, Promise.all, chaining

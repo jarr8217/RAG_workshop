@@ -1,0 +1,221 @@
+React State Management — From Props to Context and Beyond
+
+What is state management?
+State management is how an application stores, updates, and shares data over time. In React, state represents data that can change and affect what the user sees.
+
+Examples of state:
+- form input values
+- authenticated user information
+- UI state (modal open/closed, loading flags)
+- fetched data from an API
+- application preferences (theme, language)
+
+Good state management is critical for building predictable, maintainable React applications.
+
+Local component state
+The simplest form of state management is local component state using useState.
+
+Local state is best when:
+- the state is only used in one component
+- the state does not need to be shared
+- the logic is simple
+
+Example use cases:
+- input field values
+- toggle switches
+- counters
+- component-specific UI behavior
+
+Problems with only local state
+As an application grows, you may need to share state between components. This is where challenges begin.
+
+If two components need the same data:
+- keeping separate copies can cause inconsistency
+- syncing updates becomes difficult
+
+This leads to patterns for sharing state.
+
+Prop drilling (and why it’s a problem)
+Prop drilling happens when state is passed through many layers of components just so a deeply nested component can access it.
+
+Example concept:
+App
+  └── Layout
+        └── Page
+              └── Widget (needs the data)
+
+Even if Layout and Page don’t use the data, they must pass it through.
+
+Problems with prop drilling:
+- components receive props they don’t use
+- code becomes harder to read
+- refactoring becomes risky
+- debugging becomes more difficult
+
+Prop drilling is not always bad, but it becomes painful at scale.
+
+Lifting state up
+Lifting state up is the first solution to shared state.
+
+If multiple components need the same data:
+- move the state to their closest common parent
+- pass the data and setter functions down as props
+
+This keeps React’s one-way data flow intact.
+
+Lifting state works well for:
+- small to medium component trees
+- sibling components
+- forms split across components
+
+However, lifting state too high can make top-level components bloated.
+
+Derived state vs duplicated state
+Derived state is state that can be calculated from existing state or props.
+
+Example:
+- fullName derived from firstName + lastName
+- filteredList derived from list + filterTerm
+
+Best practice:
+- avoid storing derived state separately
+- calculate it when needed
+
+Duplicated state often leads to bugs where one copy updates and the other does not.
+
+The Context API (shared state without prop drilling)
+React Context allows you to share state across the component tree without passing props manually at every level.
+
+Context is useful for:
+- authentication data (current user)
+- theme settings (dark/light mode)
+- locale or language settings
+- feature flags
+- app-wide configuration
+
+How context works (conceptually)
+1) Create a context
+2) Wrap part of the app in a Provider
+3) Any child component can consume the context
+
+Context provides:
+- a value
+- optional functions to update that value
+
+Context tradeoffs
+Pros:
+- eliminates prop drilling
+- built into React
+- simple for global or semi-global state
+
+Cons:
+- frequent updates can cause many re-renders
+- not ideal for highly dynamic data
+- harder to debug than local state
+
+Good rule of thumb:
+Use context for data that is:
+- global or app-wide
+- relatively stable
+- read often, written less frequently
+
+Bad use cases for context:
+- rapidly changing data (like animation state)
+- deeply complex business logic
+- large collections that update frequently
+
+State management libraries (when context is not enough)
+As applications grow, some teams adopt external state management libraries.
+
+Common reasons:
+- complex shared state
+- predictable update flows
+- debugging tools (time travel, logging)
+- clearer separation of logic
+
+Popular approaches (conceptual overview)
+
+Redux-style state management
+Key ideas:
+- a single global store
+- state is immutable
+- updates happen through actions
+- reducers describe how state changes
+
+Pros:
+- very predictable
+- excellent debugging tools
+- good for large teams
+
+Cons:
+- more boilerplate
+- steeper learning curve
+
+Modern Redux tools reduce boilerplate but the mental model still applies.
+
+Lightweight alternatives
+Some libraries focus on simpler APIs and less ceremony.
+They often:
+- reduce boilerplate
+- allow direct state updates internally
+- still preserve predictable behavior
+
+These are popular for:
+- small to medium apps
+- teams that want simplicity
+- rapid development
+
+Server state vs client state
+Not all state is equal.
+
+Client state:
+- UI toggles
+- form inputs
+- theme settings
+
+Server state:
+- data fetched from APIs
+- cached results
+- loading and error states
+
+Server state often needs:
+- caching
+- background refetching
+- synchronization with the backend
+
+Many modern apps treat server state differently from UI state.
+
+When to choose which approach
+General guidance:
+- use local state for component-specific data
+- lift state up for shared sibling data
+- use context for global, stable data
+- consider libraries for complex or large-scale state needs
+
+You do not need advanced state management for every app.
+Many apps work perfectly with useState + lifting state + small context usage.
+
+Common beginner mistakes in state management
+- storing too much global state
+- duplicating state across components
+- mutating state directly
+- using context for everything
+- over-engineering state too early
+
+How this relates to real-world React apps
+Most production React apps:
+- start simple
+- add context when prop drilling hurts
+- introduce state libraries only when complexity demands it
+
+Understanding these fundamentals helps you scale applications gradually and confidently.
+
+Common questions about state management
+- What is the difference between props and state?
+- When should I lift state up?
+- When should I use context?
+- Why not store everything in context?
+- Do I need Redux for my app?
+
+Key terms to remember
+state management, local state, prop drilling, lifting state up, context, provider, global state, server state, client state, immutability

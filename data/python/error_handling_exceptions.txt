@@ -1,0 +1,132 @@
+Python Error Handling and Exceptions — Comprehensive Guide
+
+What are errors and exceptions?
+Errors and exceptions occur when something goes wrong during program execution. Python uses exceptions to signal that an error has occurred.
+
+An exception is an event that interrupts the normal flow of a program.
+
+Examples of common errors:
+- dividing by zero
+- accessing a missing key
+- calling a method on None
+- reading a missing file
+- invalid user input
+
+Why error handling matters
+Without proper error handling:
+- programs crash unexpectedly
+- users see confusing tracebacks
+- bugs are harder to debug
+- applications become unreliable
+
+Good error handling improves:
+- stability
+- user experience
+- debuggability
+- safety of production systems
+
+The try / except block
+Python uses try and except to handle exceptions.
+
+Concept:
+try:
+    code_that_might_fail
+except:
+    handle_the_error
+
+If an exception occurs inside try, Python jumps to except instead of crashing.
+
+Catching specific exceptions
+It is best practice to catch specific exception types.
+
+Common exceptions:
+- ValueError: invalid value
+- TypeError: wrong type
+- KeyError: missing dictionary key
+- IndexError: invalid index
+- FileNotFoundError: missing file
+
+Catching specific exceptions avoids hiding bugs.
+
+Multiple except blocks
+You can handle different exceptions differently using multiple except blocks.
+
+Example concept:
+- handle ValueError one way
+- handle TypeError another way
+
+The else block
+An else block runs only if no exception occurred.
+
+Use else for:
+- code that should run when try succeeds
+- keeping error-handling logic separate from success logic
+
+The finally block
+finally always runs, whether an exception occurred or not.
+
+Use cases:
+- closing files
+- releasing resources
+- cleanup logic
+
+Raising exceptions
+You can raise your own exceptions using raise.
+
+Example concept:
+- raise ValueError("Invalid input")
+
+Raising exceptions is useful when:
+- validating input
+- enforcing rules
+- signaling incorrect usage of a function
+
+Custom exceptions
+You can define custom exception classes by inheriting from Exception.
+
+Custom exceptions:
+- make errors more descriptive
+- improve debugging
+- help large applications communicate failure states clearly
+
+When to raise vs when to handle
+Raise exceptions when:
+- a function cannot recover
+- invalid input is detected
+- the caller should decide how to handle the error
+
+Handle exceptions when:
+- you can recover safely
+- you want to show a friendly message
+- retrying is possible
+
+Common beginner mistakes
+- Catching all exceptions with bare except
+- Swallowing errors without logging
+- Using exceptions for normal control flow
+- Forgetting to handle user input errors
+- Ignoring error messages
+
+Exception handling and debugging
+Good exception messages help debugging.
+Always include:
+- what went wrong
+- what value caused the error
+- what the user can do next (if applicable)
+
+Exceptions in real-world applications
+- API input validation
+- File and database operations
+- Network requests
+- Parsing user input
+- Configuration loading
+
+Common questions about exceptions
+- What is the difference between errors and exceptions?
+- When should I use try/except?
+- Why should I catch specific exceptions?
+- What does finally do?
+- When should I raise an exception?
+
+Key terms to remember
+exception, try, except, else, finally, raise, custom exception, ValueError, TypeError, KeyError

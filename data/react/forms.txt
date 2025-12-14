@@ -1,0 +1,84 @@
+React Forms — Controlled Inputs, Validation, and Common Patterns
+
+Why forms are special in React
+Forms involve user input that changes frequently. React commonly manages form inputs using state so the UI and data stay in sync.
+
+Controlled vs uncontrolled inputs
+Controlled input:
+- the input value comes from React state
+- onChange updates state
+This is the most common approach in React apps.
+
+Uncontrolled input:
+- the DOM manages the input state
+- you read value using refs
+Uncontrolled inputs can be simpler for quick cases but are less flexible for validation.
+
+Controlled input pattern (core concept)
+- Create state: const [name, setName] = useState("")
+- Bind value: value={name}
+- Update onChange: onChange={(e) => setName(e.target.value)}
+
+Why controlled inputs are useful
+- easy validation
+- easy to show error messages
+- easy to transform input (trim, format)
+- easy to submit a single state object
+
+Handling multiple fields
+You can store form data as an object:
+const [form, setForm] = useState({ email: "", password: "" })
+
+Update pattern:
+setForm(prev => ({ ...prev, email: e.target.value }))
+
+Common approach: use input name attribute
+If each input has name="email" and name="password", one handler can update fields dynamically.
+
+Form submission
+A form submit typically:
+- prevents default browser behavior
+- validates data
+- sends data to API
+- handles loading and error states
+
+Validation patterns
+Basic validation can be:
+- required fields
+- email format checks
+- password length rules
+
+Where to validate:
+- on submit (simpler)
+- on change (instant feedback)
+- on blur (validate when leaving the field)
+
+Error state pattern
+Keep a state for errors:
+const [errors, setErrors] = useState({})
+
+Display errors near the input so users know what to fix.
+
+Loading state pattern
+When submitting:
+- set loading true
+- disable submit button
+- show “Submitting...” text
+- set loading false when done
+
+Common beginner mistakes in React forms
+- Forgetting preventDefault, causing page reload
+- Not binding value to state (input becomes uncontrolled)
+- Mutating form object directly
+- Not handling async submit errors
+- Forgetting to disable button during loading (double submits)
+
+Common questions about forms
+- What is a controlled component?
+- Why does React recommend controlled inputs?
+- How do I handle multiple inputs without lots of state variables?
+- How do I validate and show error messages?
+- How do I prevent the page from reloading on submit?
+
+Key terms to remember
+forms, controlled input, uncontrolled input, onChange, state, validation, errors, loading, preventDefault

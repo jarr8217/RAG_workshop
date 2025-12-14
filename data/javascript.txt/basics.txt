@@ -1,0 +1,50 @@
+JavaScript Basics — Variables, Types, Functions, and Control Flow
+
+What is JavaScript?
+JavaScript is the language of the web. It runs in the browser and also on servers with Node.js. It is used for building interactive websites, APIs, and full-stack applications.
+
+Variables: let, const, var
+- let: block-scoped, can be reassigned
+- const: block-scoped, cannot be reassigned (but objects/arrays can still be mutated)
+- var: function-scoped (older style, usually avoid in modern code)
+
+Data types
+Common types:
+- string, number, boolean
+- null, undefined
+- object (includes arrays, functions)
+
+Truthiness
+In JavaScript, some values behave like false:
+false, 0, "", null, undefined, NaN
+Everything else is “truthy”.
+
+Functions
+Functions can be declared in multiple ways:
+- function declarations
+- function expressions
+- arrow functions
+
+Arrow functions
+Arrow functions are shorter syntax:
+const add = (a, b) => a + b
+
+Conditionals
+if / else statements control logic based on conditions.
+Switch statements are used for multiple cases.
+
+Loops
+Common loops:
+- for loop
+- while loop
+- for...of (iterate values)
+- for...in (iterate keys, often for objects)
+
+Common beginner mistakes
+- Confusing == and === (use === for strict equality)
+- Forgetting that arrays are objects
+- Mutating const arrays/objects (allowed) vs reassigning const (not allowed)
+- Accessing properties on undefined/null
+
+Key terms to remember:
+let, const, var, strict equality, ===, types, truthy, falsy, arrow function, control flow

@@ -1,0 +1,64 @@
+Python Loops (for, while) — Basics and Patterns
+
+What is a loop?
+A loop repeats a block of code multiple times. Loops are used when you want to process a list of items, repeat an action until a condition changes, or avoid writing the same code over and over.
+
+for loops
+A for loop iterates over a sequence like a list, tuple, string, range, or other iterable.
+
+Common pattern:
+for item in collection:
+    do_something(item)
+
+Example ideas:
+- Loop through a list of names
+- Loop through numbers using range()
+- Loop through a string character by character
+
+range()
+range(n) creates a sequence of numbers from 0 up to (but not including) n.
+range(start, stop, step) lets you control the start, end, and step size.
+
+while loops
+A while loop repeats as long as a condition is True.
+
+Common pattern:
+while condition:
+    do_something()
+    update_condition()
+
+Use a while loop when you don’t know how many times you need to repeat. Example: keep asking for input until the user types “quit”.
+
+break and continue
+break exits the loop early.
+continue skips the current iteration and moves to the next loop iteration.
+
+Example usage:
+- Stop when you find a matching item (break)
+- Skip invalid values (continue)
+
+Looping with enumerate()
+enumerate(iterable) gives you an index and the value at the same time.
+
+Example idea:
+- Enumerate a list so you can print item number and item name
+
+Nested loops
+A nested loop is a loop inside another loop.
+Use nested loops for things like:
+- Working with 2D grids
+- Comparing every pair of items
+Be careful: nested loops can become slow as data grows.
+
+Common beginner mistakes
+- Forgetting to update the condition in a while loop (infinite loop)
+- Off-by-one errors with range()
+- Modifying a list while looping over it (can cause unexpected behavior)
+- Confusing break vs continue
+
+When to use loops vs list comprehensions
+Loops are clearer when logic is complex or when you need multiple steps.
+List comprehensions are great for simple transformations.
+
+Key terms to remember:
+for loop, while loop, range, break, continue, enumerate, nested loop, iterable

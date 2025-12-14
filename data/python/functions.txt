@@ -1,0 +1,64 @@
+Python Functions — Definition, Parameters, Return Values
+
+What is a function?
+A function is a reusable block of code that performs a task. Functions help you avoid repetition, keep code organized, and make programs easier to test and maintain.
+
+Defining a function
+Use def to define a function.
+
+Pattern:
+def function_name(parameters):
+    # code
+    return result
+
+Calling a function
+You call a function by using its name followed by parentheses:
+result = function_name(args)
+
+Parameters vs arguments
+Parameters are names used in the function definition.
+Arguments are values passed into the function when you call it.
+
+Return values
+A function can return a value using return.
+If you don’t use return, the function returns None by default.
+
+Multiple return values
+Python can return multiple values as a tuple.
+Example concept: return x, y
+
+Default parameters
+You can provide default values:
+def greet(name="friend"):
+    ...
+
+Keyword arguments
+You can call functions using keyword arguments:
+greet(name="Jose")
+
+Positional arguments
+Arguments passed by position:
+greet("Jose")
+
+Scope (local vs global)
+Variables inside a function are local by default.
+Global variables can be read inside functions, but to modify them you need the global keyword (usually avoid this for clean design).
+
+Docstrings
+A docstring is a string under the function definition that explains what it does.
+Docstrings help future you and other developers.
+
+Example concept:
+def add(a, b):
+    """Return the sum of a and b."""
+    return a + b
+
+Common beginner mistakes
+- Forgetting parentheses when calling a function
+- Confusing print with return (print shows output; return gives a value back)
+- Not handling None returns
+- Using mutable defaults like [] (avoid default lists/dicts in function parameters)
+
+Key terms to remember:
+def, function, parameters, arguments, return, None, scope, docstring, keyword arguments
+

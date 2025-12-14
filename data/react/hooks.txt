@@ -1,0 +1,163 @@
+React Hooks — Deep Dive (useState, useEffect, Rules, Patterns, Pitfalls)
+
+What are hooks?
+Hooks are functions that let functional components use React features like state, lifecycle behavior, and context. Hooks were introduced to make logic reuse easier and reduce the need for class components.
+
+Common hooks
+Core hooks:
+- useState: component state
+- useEffect: side effects
+- useContext: shared state via context
+- useRef: mutable values that persist across renders
+- useMemo / useCallback: performance and memoization
+
+This document focuses mainly on useState and useEffect because they are the foundation of most React apps.
+
+useState: storing component state
+useState creates a state variable and a setter function:
+
+const [value, setValue] = useState(initialValue)
+
+Key behavior
+- When you call setValue, React schedules a re-render
+- State updates are not always immediate
+- Multiple state updates may be batched together for performance
+
+State update patterns
+1) Direct update
+setCount(count + 1)
+
+2) Functional update (recommended when next state depends on previous state)
+setCount(prev => prev + 1)
+
+Why functional updates matter
+If multiple updates happen quickly, using prev ensures you always update based on the latest value.
+
+State with objects and arrays
+React state should be treated as immutable.
+
+For objects:
+setUser(prev => ({ ...prev, name: "New Name" }))
+
+For arrays:
+setItems(prev => [...prev, newItem])
+
+Common mistake: mutating then setting
+This can cause React to not re-render or cause confusing UI bugs.
+
+useEffect: running side effects
+useEffect runs after render. A side effect is anything that interacts with the outside world or happens outside of building JSX, such as:
+- fetching data
+- timers
+- event listeners
+- subscriptions
+- updating document.title
+- syncing to localStorage
+
+useEffect signature
+useEffect(() => {
+  // side effect code
+  return () => {
+    // cleanup code (optional)
+  }
+}, [dependencies])
+
+Dependency array: when effects run
+1) No dependency array
+useEffect(() => {...})
+Runs after every render. Often causes performance issues.
+
+2) Empty dependency array
+useEffect(() => {...}, [])
+Runs once after initial mount. Good for initial data load.
+
+3) Specific dependencies
+useEffect(() => {...}, [value])
+Runs after mount and whenever value changes.
+
+How to think about dependencies
+The dependency array should include every value from the component scope that the effect uses and that could change over time.
+
+If you use a variable inside the effect and it can change, it should usually be in the dependency array.
+
+Common useEffect patterns
+
+Pattern: fetch data on mount
+- run once with []
+- set state with results
+
+Pattern: run effect when a value changes
+- include that value in dependencies
+
+Pattern: cleanup on unmount
+- return a function that removes listeners / clears timers
+
+Cleanup functions (prevent memory leaks)
+Cleanup runs:
+- when component unmounts
+- before the effect runs again (if dependencies changed)
+
+Common cleanup use cases
+- clearing setInterval / setTimeout
+- removing window event listeners
+- canceling subscriptions
+
+Async work inside useEffect
+The effect function itself should not usually be marked async because it must optionally return a cleanup function, not a Promise.
+
+Common pattern:
+useEffect(() => {
+  async function load() {
+    ...
+  }
+  load()
+}, [])
+
+Avoid setting state after unmount
+If a fetch finishes after component unmounts, calling setState can cause warnings or bugs. Advanced apps use AbortController or flags to prevent this.
+
+Rules of hooks (very important)
+Rule 1: Only call hooks at the top level
+Do not call hooks inside:
+- if statements
+- loops
+- nested functions
+
+Rule 2: Only call hooks inside React function components or custom hooks
+Do not call hooks from normal utility functions.
+
+Why these rules exist
+React uses hook call order to map state and effects to a component. If call order changes, React can attach state to the wrong hook.
+
+Common hook mistakes and how they happen
+Mistake: missing dependency array
+- effect runs every render
+- can create infinite loops if effect sets state
+
+Mistake: incorrect dependencies
+- stale values inside the effect
+- effect not running when it should
+
+Mistake: infinite loop
+Example: effect sets state that changes dependency, causing effect to run again
+
+Mistake: using state incorrectly in effects
+- reading state and expecting it to update immediately
+- forgetting batching behavior
+
+Debugging tips for hooks
+- If useEffect runs too often, check dependencies
+- If it doesn’t run when expected, check dependencies
+- If you see infinite loops, look for setState inside effect without proper guards
+- Use React DevTools to inspect state and component tree
+
+Common questions about hooks
+- What is a hook in React?
+- When should I use useEffect?
+- Why does my useEffect run twice in development?
+- What goes in the dependency array?
+- How do I fetch data with useEffect?
+- What is cleanup and why do I need it?
+
+Key terms to remember
+hooks, useState, useEffect, dependency array, cleanup, side effects, batching, functional updates, unmount
